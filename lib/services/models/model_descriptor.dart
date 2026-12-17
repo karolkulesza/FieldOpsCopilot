@@ -293,7 +293,7 @@ class ModelDescriptor {
 /// ```sh
 /// flutter run \
 ///   --dart-define=FIELDOPS_MODEL_ID=gemma-4-e2b-it-int4 \
-///   --dart-define=FIELDOPS_MODEL_URI=https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm \
+///   --dart-define=FIELDOPS_MODEL_URI=https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/361a4010ad6d88fc5c86e148e333c0342b99763d/gemma-4-E2B-it.litertlm \
 ///   --dart-define=FIELDOPS_MODEL_SHA256=<64 hex chars>
 /// ```
 ///
