@@ -43,7 +43,7 @@ therefore treats the URL and the token as independent inputs and assumes neither
 
    ```bash
    curl -s -X POST \
-     https://huggingface.co/api/models/litert-community/gemma-4-E2B-it-litert-lm/paths-info/main \
+     https://huggingface.co/api/models/litert-community/gemma-4-E2B-it-litert-lm/paths-info/361a4010ad6d88fc5c86e148e333c0342b99763d \
      -H 'Content-Type: application/json' \
      -d '{"paths":["gemma-4-E2B-it.litertlm"]}' | jq -r '.[0].lfs.oid'
    ```
@@ -73,9 +73,14 @@ therefore treats the URL and the token as independent inputs and assumes neither
 ```bash
 flutter run \
   --dart-define=FIELDOPS_MODEL_ID=gemma-4-e2b-it-int4 \
-  --dart-define=FIELDOPS_MODEL_URI=https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm \
+  --dart-define=FIELDOPS_MODEL_URI=https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/361a4010ad6d88fc5c86e148e333c0342b99763d/gemma-4-E2B-it.litertlm \
   --dart-define=FIELDOPS_MODEL_SHA256=181938105e0eefd105961417e8da75903eacda102c4fce9ce90f50b97139a63c
 ```
+
+The URL names a commit, not `main`, on purpose: on 2026-12-14 the repository replaced
+this file on `main`, and the digest above stopped matching it. The pinned revision is
+the artifact every figure in [on-device inference](on-device-inference.md) was
+measured with.
 
 Point at the `huggingface.co/…/resolve/…` URL rather than the CDN URL it redirects
 to - the latter is signed and short-lived. That redirect is cross-origin, which is
