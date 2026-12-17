@@ -6,6 +6,10 @@
          technician to fix in Settings.
          `test/services/audio/mic_permission_declaration_test.dart` asserts it. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <!-- Model provisioning downloads the weights once, over the network. The
+         debug and profile manifests declare this for tooling, so without it here
+         only a release build would fail to download. Inference never uses it. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <!-- fullBackupContent / dataExtractionRules keep provisioned model weights
          out of backups; see the two rule files for why. fullBackupContent covers
          Android 11 and below, dataExtractionRules Android 12+, so both are
